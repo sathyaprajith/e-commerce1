@@ -10,6 +10,9 @@ export function Shop() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeWeave, setActiveWeave] = useState<string | null>(null);
   const [activeColor, setActiveColor] = useState<string | null>(null);
+  const [activeFilterGroup, setActiveFilterGroup] = useState<
+    "categories" | "weaves" | "colors"
+  >("categories");
   const [sort, setSort] = useState("featured");
 
   const filtersActive = Boolean(activeCategory || activeWeave || activeColor);
@@ -42,6 +45,13 @@ export function Shop() {
       active
         ? "border-gray-900 bg-gray-900 text-white"
         : "border-gray-200 text-gray-600 hover:border-gray-900"
+    }`;
+
+  const groupChipClass = (active: boolean) =>
+    `text-[11px] uppercase tracking-[0.25em] border px-3 py-2 transition-colors ${
+      active
+        ? "border-gray-900 text-gray-900"
+        : "border-gray-200 text-gray-500 hover:border-gray-900 hover:text-gray-900"
     }`;
 
   return (
@@ -102,46 +112,76 @@ export function Shop() {
         >
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Categories</span>
-              {shopFilters.categories.map((category) => (
-                <button
-                  key={category}
-                  className={chipClass(activeCategory === category)}
-                  onClick={() =>
-                    setActiveCategory(activeCategory === category ? null : category)
-                  }
-                  aria-pressed={activeCategory === category}
-                >
-                  {category}
-                </button>
-              ))}
+              <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Filters</span>
+              <button
+                className={groupChipClass(activeFilterGroup === "categories")}
+                onClick={() => setActiveFilterGroup("categories")}
+                aria-pressed={activeFilterGroup === "categories"}
+              >
+                Categories
+              </button>
+              <button
+                className={groupChipClass(activeFilterGroup === "weaves")}
+                onClick={() => setActiveFilterGroup("weaves")}
+                aria-pressed={activeFilterGroup === "weaves"}
+              >
+                Weaves
+              </button>
+              <button
+                className={groupChipClass(activeFilterGroup === "colors")}
+                onClick={() => setActiveFilterGroup("colors")}
+                aria-pressed={activeFilterGroup === "colors"}
+              >
+                Colors
+              </button>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Weaves</span>
-              {shopFilters.weaves.map((weave) => (
-                <button
-                  key={weave}
-                  className={chipClass(activeWeave === weave)}
-                  onClick={() => setActiveWeave(activeWeave === weave ? null : weave)}
-                  aria-pressed={activeWeave === weave}
-                >
-                  {weave}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Colors</span>
-              {shopFilters.colors.map((color) => (
-                <button
-                  key={color}
-                  className={chipClass(activeColor === color)}
-                  onClick={() => setActiveColor(activeColor === color ? null : color)}
-                  aria-pressed={activeColor === color}
-                >
-                  {color}
-                </button>
-              ))}
-            </div>
+            {activeFilterGroup === "categories" && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Categories</span>
+                {shopFilters.categories.map((category) => (
+                  <button
+                    key={category}
+                    className={chipClass(activeCategory === category)}
+                    onClick={() =>
+                      setActiveCategory(activeCategory === category ? null : category)
+                    }
+                    aria-pressed={activeCategory === category}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            )}
+            {activeFilterGroup === "weaves" && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Weaves</span>
+                {shopFilters.weaves.map((weave) => (
+                  <button
+                    key={weave}
+                    className={chipClass(activeWeave === weave)}
+                    onClick={() => setActiveWeave(activeWeave === weave ? null : weave)}
+                    aria-pressed={activeWeave === weave}
+                  >
+                    {weave}
+                  </button>
+                ))}
+              </div>
+            )}
+            {activeFilterGroup === "colors" && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs uppercase tracking-[0.3em] text-gray-400">Colors</span>
+                {shopFilters.colors.map((color) => (
+                  <button
+                    key={color}
+                    className={chipClass(activeColor === color)}
+                    onClick={() => setActiveColor(activeColor === color ? null : color)}
+                    aria-pressed={activeColor === color}
+                  >
+                    {color}
+                  </button>
+                ))}
+              </div>
+            )}
             <p className="text-xs uppercase tracking-[0.3em] text-gray-400">
               {filteredProducts.length} pieces
             </p>
